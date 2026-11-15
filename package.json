@@ -1,0 +1,17 @@
+{
+  "name": "stellar-sandbox",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Interactive 3D gravity sandbox",
+  "scripts": {
+    "build": "esbuild src/main.js --bundle --format=iife --target=chrome120 --outfile=app.js --minify=false",
+    "watch": "esbuild src/main.js --bundle --format=iife --target=chrome120 --outfile=app.js --watch"
+  },
+  "dependencies": {
+    "three": "^0.180.0"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2",
+    "puppeteer-core": "^25.17.0"
+  }
+}

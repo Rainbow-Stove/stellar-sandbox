@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <meta name="color-scheme" content="dark">
+  <title>3D 宇宙</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main id="app">
+    <canvas id="scene" aria-label="3D 太空"></canvas>
+    <div class="space-vignette"></div>
+    <div class="space-grain"></div>
+
+    <nav id="palette" class="glass" aria-label="星体"></nav>
+
+    <div id="timebar" class="glass">
+      <button id="play" class="play-button" type="button" aria-label="暂停"></button>
+      <div class="speed-group" id="speed-group"></div>
+    </div>
+
+    <section id="trailcard" class="glass">
+      <div class="trail-top">
+        <div class="trail-title"><span class="tiny-orbit"></span><span class="ui-label">尾迹</span></div>
+        <output id="trail-value" class="value-readout">4.7</output>
+      </div>
+      <input id="trail-slider" class="range trail-range" type="range" min="0" max="100" step="1" value="14" aria-label="尾迹">
+      <div class="trail-bottom">
+        <span class="ui-label">轨迹</span>
+        <button id="trail-toggle" class="switch is-on" type="button" role="switch" aria-checked="true" aria-label="轨迹"><span></span></button>
+      </div>
+    </section>
+
+    <div id="viewcontrols" class="glass">
+      <button id="zoom-in" class="icon-button" type="button" aria-label="放大"></button>
+      <button id="zoom-out" class="icon-button" type="button" aria-label="缩小"></button>
+      <span class="control-divider"></span>
+      <button id="view-reset" class="icon-button" type="button" aria-label="重置视角"></button>
+      <span class="control-divider"></span>
+      <button id="clear-dust" class="icon-button" type="button" aria-label="清除尘埃"></button>
+      <button id="clear-all" class="icon-button danger-button" type="button" aria-label="清除全部"></button>
+    </div>
+
+    <aside id="inspector" class="glass" aria-hidden="true">
+      <button id="inspect-close" class="close-button" type="button" aria-label="关闭"></button>
+      <header class="inspect-head">
+        <div class="inspect-icon" id="inspect-icon"></div>
+        <div class="inspect-title">
+          <h2 id="inspect-name"></h2>
+          <span class="inspect-index" id="inspect-index"></span>
+        </div>
+        <div class="inspect-actions">
+          <button id="inspect-locate" class="inspect-action" type="button" aria-label="定位"></button>
+          <button id="inspect-delete" class="inspect-action danger-button" type="button" aria-label="删除"></button>
+        </div>
+      </header>
+      <div class="inspect-body">
+        <div class="field">
+          <div class="field-head"><label for="radius-slider">半径</label><output id="radius-value"></output></div>
+          <input id="radius-slider" class="range" type="range">
+        </div>
+        <div class="field">
+          <div class="field-head"><label for="mass-slider">质量</label><output id="mass-value"></output></div>
+          <input id="mass-slider" class="range" type="range">
+        </div>
+        <div class="field">
+          <div class="field-head"><label for="speed-slider">速度</label><output id="speed-value"></output></div>
+          <input id="speed-slider" class="range" type="range">
+        </div>
+        <div class="field color-field" id="color-field">
+          <div class="field-head"><label>颜色</label></div>
+          <div class="swatches" id="swatches"></div>
+        </div>
+      </div>
+    </aside>
+
+    <div id="drag-ghost" aria-hidden="true"></div>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
